@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistant Dépannage.cm</title>
+ <link rel="icon" type="image/x-icon" href="robot.html.jpg">
+<style>
+
+
+*{
+    box-sizing:border-box;
+    margin: 2px;;
+    padding:0;
+    background-color: transparent;
+    backdrop-filter: blur(5px);
+    border:none
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:var(--bg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:var(--text);
+    background-image: url("robot.html.jpg");
+    background-size: cover;
+    background-position: center;
+    border: none;
+}
+
+.app{
+    width:95%;
+    max-width:800px;
+    background:var(--card);
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.1);
+    padding:30px;
+    animation:fadeIn 0.6s ease;
+}
+
+header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+header h1{
+    font-size:24px;
+    font-weight:600;
+}
+
+.question-card{
+    margin-top:20px;
+    display:grid;
+    gap:15px;
+}
+
+.option{
+    padding:15px;
+    border:2px solid black;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.5s;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.option:hover{
+    border-color:var(--primary);
+    transform:translateY(-2px);
+}
+
+.option input{
+    transform:scale(1.2);
+}
+
+button{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color: rgb(255, 254, 254);
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background: gray;
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    border-radius:15px;
+    background: transparent;
+    animation:slideUp 0.4s ease;
+}
+
+.result h3{
+    margin-bottom:10px;
+}
+
+.result img{
+    width:100%;
+    margin-top:10px;
+    border-radius:10px;
+}
+
+.progress-container{
+    height:6px;
+    background:#1e293b;
+    border-radius:10px;
+    margin-top:10px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:var(--primary);
+    transition:0.4s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.90);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<header>
+<h1>🔧 Diagnostic PC</h1>
+<div class="progress-container">
+<div class="progress" id="progress"></div>
+</div>
+</header>
+
+<div class="question-card">
+<label class="option">
+<input type="checkbox" value="power"> L’ordinateur ne s’allume pas
+</label>
+
+<label class="option">
+<input type="checkbox" value="display"> Écran noir ou pas d’image
+</label>
+
+<label class="option">
+<input type="checkbox" value="slow"> L’ordinateur est lent
+</label>
+
+<label class="option">
+<input type="checkbox" value="heat"> Il chauffe beaucoup
+</label>
+
+<label class="option">
+<input type="checkbox" value="noise"> Bruit étrange
+</label>
+
+<label class="option">
+<input type="checkbox" value="internet"> Internet ne fonctionne pas
+</label>
+</div>
+
+<button onclick="diagnostiquer()">Lancer le diagnostic</button>
+
+<div class="result" id="result"></div>
+</div>
+</body>
+
+<script>
+
+const database = {
+power:{
+titre:"Problème d'alimentation",
+solution:"Vérifiez câble secteur, batterie, chargeur ou alimentation interne.",
+image:"cable secteur.jpg"
+},
+display:{
+titre:"Carte graphique ou écran",
+solution:"Testez un autre écran ou vérifiez le câble HDMI/VGA.",
+image:"carte graphique.jpg",
+},
+slow:{
+titre:"Problème de performance",
+solution:"Nettoyez le disque, vérifiez RAM et virus.",
+image:"RAM.jpg"
+},
+heat:{
+titre:"Surchauffe CPU",
+solution:"Nettoyez ventilateurs et changez pâte thermique.",
+image:"pâte thermique.jpg"
+},
+noise:{
+titre:"Ventilateur ou disque dur",
+solution:"Le ventilateur peut être encrassé ou le disque dur défectueux.",
+image:"vantilateur.jpg"
+},
+internet:{
+titre:"Problème réseau",
+solution:"Redémarrez routeur ou réinstallez pilote réseau.",
+image:"routeur.jpg"
+}
+};
+
+function diagnostiquer(){
+const checked = document.querySelectorAll("input:checked");
+const result = document.getElementById("result");
+const progress = document.getElementById("progress");
+
+result.innerHTML="";
+progress.style.width = (checked.length * 15)+"%";
+
+if(checked.length===0){
+result.innerHTML="<p>Veuillez sélectionner au moins un symptôme.</p>";
+return;
+}
+
+checked.forEach(c=>{
+const prob = database[c.value];
+result.innerHTML += `
+<h3>${prob.titre}</h3>
+<p>${prob.solution}</p>
+<img src="${prob.image}">
+<hr>
+`;
+});
+}
+
+</script>
+
+</body>
+</html>
